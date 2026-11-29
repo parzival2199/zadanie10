@@ -1,0 +1,20 @@
+{
+  "name": "Zadanie 10 – Qt klient-server MySQL",
+  "build": { "dockerfile": "Dockerfile" },
+  "features": {
+    "ghcr.io/devcontainers/features/desktop-lite:1": {}
+  },
+  "forwardPorts": [6080],
+  "portsAttributes": {
+    "6080": {
+      "label": "Qt grafická plocha (noVNC)",
+      "onAutoForward": "notify"
+    }
+  },
+  "otherPortsAttributes": {
+    "onAutoForward": "ignore"
+  },
+  "postCreateCommand": "bash setup.sh",
+  "postStartCommand": "sudo service mysql start",
+  "remoteUser": "vscode"
+}
