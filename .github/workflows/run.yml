@@ -1,0 +1,59 @@
+name: Qt klient-server - Zadanie 10
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  spustenie:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: SchoolRoot_Test_11!
+          MYSQL_DATABASE: cvicenie11
+          MYSQL_USER: student
+          MYSQL_PASSWORD: SkolskyTest_11!
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 --silent"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Qt and MySQL client
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y qt6-base-dev libqt6sql6-mysql qt6-qpa-plugins mysql-client
+      - name: Create table
+        env:
+          MYSQL_PWD: SkolskyTest_11!
+        run: mysql --protocol=TCP -h 127.0.0.1 -u student cvicenie11 < db_tab.sql
+      - name: Compile Qt server and GUI client
+        run: |
+          cmake -S server -B build/server
+          cmake --build build/server -j2
+          cmake -S client -B build/client
+          cmake --build build/client -j2
+      - name: Test GUI, TCP and MySQL
+        env:
+          QT_QPA_PLATFORM: offscreen
+          MYSQL_PWD: SkolskyTest_11!
+        run: |
+          ./build/server/server > server.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; cat server.log' EXIT
+          sleep 2
+          kill -0 "$pid"
+          timeout 30s ./build/client/client --test
+          echo "Skutocna tabulka v MySQL:"
+          mysql --protocol=TCP -h 127.0.0.1 -u student cvicenie11 -e 'SELECT * FROM Osoby ORDER BY priezvisko ASC; SELECT * FROM Osoby ORDER BY priezvisko DESC;'
+      - name: Save GUI screenshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: qt-klient
+          path: qt-klient.png
+          if-no-files-found: error
