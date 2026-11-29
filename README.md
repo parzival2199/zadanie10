@@ -65,6 +65,19 @@ V paneli Terminal klikni na **+** a do druhého terminálu zadaj:
 
 Ak port 6080 nevidíš, v karte PORTS zvoľ **Forward a Port** a zadaj `6080`. Ak sa grafická plocha nepripojí, skontroluj, že Codespace bol vytvorený s konfiguráciou z tohto repozitára.
 
+### 🛠️ Ak port 6080 zobrazuje bielu obrazovku
+
+Otvor **nový terminál** v Codespaces a spusti:
+
+```bash
+git pull
+bash grafika.sh
+```
+
+Skript pripraví samostatnú grafickú plochu, spustí server (ak ešte nebeží) aj Qt klienta. Po hlásení **Qt okno a noVNC su pripravene** klikni na vypísaný odkaz v termináli. Ak sa neotvorí, v karte **PORTS** pridaj port **6081** pomocou **Forward a Port**, ponechaj ho súkromný a otvor v prehliadači. Za jeho adresu doplň `/vnc.html?autoconnect=1&resize=scale`. Heslo je `vscode`.
+
+Použi samostatnú kartu prehliadača, nie vstavaný Simple Browser. Terminál nechaj spustený, kým pracuješ s aplikáciou. Ctrl+C ukončí iba túto grafickú reláciu.
+
 ## 🖱️ 2. Používanie klienta
 
 | Prvok | Funkcia |
