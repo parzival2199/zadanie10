@@ -1,0 +1,8 @@
+CREATE DATABASE IF NOT EXISTS cvicenie11
+    CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+USE cvicenie11;
+
+CREATE TABLE IF NOT EXISTS Osoby (
+    priezvisko VARCHAR(100) NOT NULL
+);
