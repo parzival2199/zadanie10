@@ -27,7 +27,7 @@ jobs:
       - name: Install Qt and MySQL client
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y qt6-base-dev libqt6sql6-mysql qt6-qpa-plugins mysql-client
+          sudo apt-get install -y qt6-base-dev libqt6sql6-mysql qt6-qpa-plugins mysql-client xvfb x11vnc novnc websockify x11-utils xdotool fluxbox libxcb-cursor0
       - name: Create table
         env:
           MYSQL_PWD: SkolskyTest_11!
@@ -51,6 +51,8 @@ jobs:
           timeout 30s ./build/client/client --test
           echo "Skutocna tabulka v MySQL:"
           mysql --protocol=TCP -h 127.0.0.1 -u student cvicenie11 -e 'SELECT * FROM Osoby ORDER BY priezvisko ASC; SELECT * FROM Osoby ORDER BY priezvisko DESC;'
+      - name: Test online graphical desktop
+        run: bash grafika.sh --check
       - name: Save GUI screenshot
         uses: actions/upload-artifact@v4
         with:
